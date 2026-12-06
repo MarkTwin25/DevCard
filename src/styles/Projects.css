@@ -1,0 +1,154 @@
+.projects-container {
+  background-color: var(--dev-color);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 10px;
+}
+
+.projects-container h1 {
+  font-size: 1.1rem;
+}
+
+.projects-container .inputs {
+  display: flex;
+  flex-direction: column;
+}
+
+.inputs .input {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-bottom: 23px;
+}
+
+.input .error {
+  font-size: 0.9rem;
+  color: red;
+  padding-left: 3px;
+  position: absolute;
+  left: 1px;
+  bottom: -20px;
+}
+
+.error.hidden {
+  display: none;
+}
+
+.inputs input {
+  border: 1px solid white;
+  border-radius: 5px;
+  padding: 5px;
+  background-color: rgb(3, 5, 31);
+  color: white;
+  width: 100%;
+}
+
+.projects-container .controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.controls {
+  flex-wrap: wrap;
+}
+
+.controls button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.edit-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.edit-controls button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.edit-controls .save {
+  background-color: rgb(37, 46, 216);
+  color: white;
+}
+
+.edit-controls .cancel {
+  background-color: rgb(198, 9, 9);
+  color: white;
+}
+
+.controls .push-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.control-projects .add,
+.push-projects .clean {
+  background-color: rgb(37, 46, 216);
+  color: white;
+}
+
+.control-projects .add:hover,
+.push-projects .clean:hover,
+.edit-controls .save:hover {
+  background-color: rgb(31, 36, 134);
+}
+
+.push-projects .load {
+  background-color: rgb(198, 9, 9);
+  color: white;
+}
+
+.push-projects .load:hover,
+.edit-controls .cancel:hover {
+  background-color: rgb(136, 18, 18);
+}
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  padding: 5px;
+  gap: 10px;
+  border: 1px solid white;
+}
+
+.projects .project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project .project-controls {
+  display: flex;
+  gap: 7px;
+}
+
+.project-controls .edit {
+  font-size: 1.2rem;
+  color: rgb(55, 55, 216);
+  cursor: pointer;
+}
+
+.project-controls .delete {
+  font-size: 1.2rem;
+  color: rgb(228, 48, 48);
+  cursor: pointer;
+}

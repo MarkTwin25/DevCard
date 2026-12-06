@@ -1,0 +1,83 @@
+.skills-container {
+  background-color: var(--dev-color);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 10px;
+}
+
+.skills-container h1 {
+  font-size: 1.1rem;
+}
+
+.skills-container .skill-input {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.skill-input .input {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+.skill-input .error {
+  position: absolute;
+  bottom: -20px;
+  left: 3px;
+  color: red;
+  font-size: 0.9rem;
+}
+
+.skill-input input {
+  flex: 1;
+  border: 1px solid white;
+  border-radius: 5px;
+  padding: 5px;
+  background-color: rgb(3, 5, 31);
+  color: white;
+}
+
+.skill-input button {
+  background-color: rgb(37, 46, 216);
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.skill-input button:hover {
+  background-color: rgb(31, 36, 134);
+}
+
+.skills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: left;
+}
+
+.skills .skill {
+  background-color: rgb(31, 39, 65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.skill .x-icon {
+  cursor: pointer;
+  color: red;
+}

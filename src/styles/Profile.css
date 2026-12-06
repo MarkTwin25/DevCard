@@ -1,0 +1,51 @@
+.profile-container {
+  background-color: var(--dev-color);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 10px;
+}
+
+.profile-container h1 {
+  font-size: 1.2rem;
+}
+
+.profile-container .column {
+  display: flex;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-bottom: 15px;
+  position: relative;
+  min-width: 0;
+}
+
+.field input,
+.field textarea {
+  border: 1px solid white;
+  border-radius: 5px;
+  padding: 5px;
+  background-color: rgb(3, 5, 31);
+  color: white;
+  width: 100%;
+}
+
+.field input[type="file"] {
+  border: none;
+}
+
+.error {
+  color: red;
+  position: absolute;
+  bottom: -22px;
+  left: 2px;
+}
+
+.error .hidden {
+  display: none;
+}
