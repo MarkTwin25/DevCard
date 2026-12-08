@@ -1,0 +1,61 @@
+header {
+  background-color: var(--dev-color);
+}
+
+.container.header {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.container.header button {
+  padding: 7px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+  width: 80px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+h1 {
+  color: var(--secondary-color);
+}
+
+h1 span {
+  color: var(--third-color);
+}
+
+.download {
+  background-color: rgb(37, 46, 216);
+  color: white;
+}
+
+.download:hover {
+  background-color: rgb(31, 36, 134);
+}
+
+.preview-btn {
+  background-color: rgb(22, 159, 24);
+  color: white;
+  display: none;
+}
+
+.preview-btn:hover {
+  background-color: rgb(17, 116, 19);
+}
+
+@media (max-width: 768px) {
+  .header {
+    width: 100%;
+  }
+
+  .preview-btn {
+    display: block;
+  }
+}

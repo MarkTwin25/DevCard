@@ -1,0 +1,114 @@
+.preview {
+  background-color: var(--dev-color);
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0 10px;
+}
+
+.preview h1 {
+  font-size: 1.5rem;
+  text-align: left;
+  align-self: flex-start;
+}
+
+.card {
+  padding: 15px 20px;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid white;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* Profile */
+.img-container {
+  justify-self: center;
+  max-width: 200px;
+  height: 200px;
+  margin-bottom: 10px;
+}
+
+img {
+  border-radius: 50px;
+  height: 100%;
+  width: 100%;
+}
+
+.info {
+  text-align: center;
+}
+
+.info h2 {
+  max-width: 25ch;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.info h3 {
+  max-width: 20ch;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.info h4 {
+  margin-top: 10px;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+/* Skills */
+.card .skills {
+  display: flex;
+  flex-direction: column;
+}
+
+.skills .skillsList {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: left;
+}
+
+.skillsList .skill {
+  background-color: rgb(31, 39, 65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  padding: 5px;
+  gap: 3px;
+}
+
+/* Projects */
+.card .card-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-projects .projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.projects-list .project-preview {
+  background-color: rgb(31, 39, 65);
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.project-preview .link {
+  text-decoration: none;
+  color: rgb(36, 36, 255);
+}

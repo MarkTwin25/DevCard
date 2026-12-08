@@ -1,0 +1,22 @@
+.workspace {
+  flex: 1;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.container.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 768px) {
+  .container.workspace {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .container.container.workspace .mobile-hidden {
+    display: none;
+  }
+}
