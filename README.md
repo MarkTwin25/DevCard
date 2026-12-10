@@ -8,6 +8,9 @@ This is one of my first projects with React, so I used it to practice components
 
 ![DevCard demo](./demo.gif)
 
+## Try it!
+DevCard Link: https://dev-card-lovat.vercel.app/
+
 ## Features
 
 - Edit name, role, bio and profile picture and see the preview update.
