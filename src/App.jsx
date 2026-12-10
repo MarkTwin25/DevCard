@@ -55,11 +55,13 @@ function App() {
 
   function handleImg(e) {
     const file = e.target.files[0];
+    if (!file) return;
+    if (image.startsWith("blob:")) URL.revokeObjectURL(image);
     setImage(URL.createObjectURL(file));
   }
 
   function addSkill(skill) {
-    const skillError = skill === "";
+    const skillError = skill.trim() === "";
 
     setErrors({
       ...errors,
@@ -70,7 +72,7 @@ function App() {
       return;
     }
 
-    setSkills([...skills, { skill: skill, id: uuidv4() }]);
+    setSkills([...skills, { skill: skill.trim(), id: uuidv4() }]);
     setCurrentSkill("");
   }
 
@@ -98,8 +100,8 @@ function App() {
   }
 
   function addProjectToStash() {
-    const titleError = currentTitleProject === "";
-    const linkError = currentLinkProject === "";
+    const titleError = currentTitleProject.trim() === "";
+    const linkError = currentLinkProject.trim() === "";
 
     setErrors({
       ...errors,
@@ -111,7 +113,11 @@ function App() {
 
     setProjects([
       ...projects,
-      { project: currentTitleProject, link: currentLinkProject, id: uuidv4() },
+      {
+        project: currentTitleProject.trim(),
+        link: currentLinkProject.trim(),
+        id: uuidv4(),
+      },
     ]);
     setCurrentTitleProject("");
     setCurrentLinkProject("");
@@ -145,8 +151,8 @@ function App() {
   }
 
   function savingEdit() {
-    const titleError = currentTitleProject === "";
-    const linkError = currentLinkProject === "";
+    const titleError = currentTitleProject.trim() === "";
+    const linkError = currentLinkProject.trim() === "";
 
     setErrors({
       ...errors,
@@ -157,13 +163,15 @@ function App() {
     if (titleError || linkError) return;
 
     const id = isEditing.projectId;
-    const newProjects = projects.map((project) => {
-      if (project.id === id) {
-        project.project = currentTitleProject;
-        project.link = currentLinkProject;
-      }
-      return project;
-    });
+    const newProjects = projects.map((project) =>
+      project.id === id
+        ? {
+            ...project,
+            project: currentTitleProject.trim(),
+            link: currentLinkProject.trim(),
+          }
+        : project,
+    );
 
     setProjects(newProjects);
     setIsEditing({ edit: false, projectId: "" });
@@ -223,9 +231,12 @@ function App() {
       };
 
       try {
-        await toPng(card, options);
         return await toPng(card, options);
-      } catch {
+      } catch (error) {
+        console.warn(
+          "Capture with embedded fonts failed; retrying without fonts.",
+          error,
+        );
         return await toPng(card, { ...options, skipFonts: true });
       }
     } finally {
@@ -238,7 +249,8 @@ function App() {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = reject;
+      img.onerror = () =>
+        reject(new Error("No se pudo leer la imagen generada para el PDF."));
       img.src = src;
     });
   }
@@ -262,6 +274,9 @@ function App() {
     const card = cardRef.current;
     if (!card) return;
 
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const pdfWindow = isMobile ? window.open("about:blank", "_blank") : null;
+
     try {
       const dataUrl = await captureCard(card);
       const safeName =
@@ -280,6 +295,12 @@ function App() {
 
       const blob = pdf.output("blob");
       const url = URL.createObjectURL(blob);
+      if (pdfWindow) {
+        pdfWindow.location.href = url;
+        setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        return;
+      }
+
       const link = document.createElement("a");
       link.href = url;
       link.download = `${safeName}-card.pdf`;
@@ -288,8 +309,15 @@ function App() {
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) {
+      pdfWindow?.close();
       console.error("No se pudo generar la descarga:", error);
-      alert(`No se pudo generar la descarga: ${error?.message || error}`);
+      const message =
+        error instanceof Error
+          ? error.message
+          : error?.type === "error"
+            ? "Falló la carga de una imagen de la card. Prueba con otra imagen."
+            : "Ocurrió un error inesperado al crear el PDF.";
+      alert(`No se pudo generar la descarga: ${message}`);
     }
   }
 
