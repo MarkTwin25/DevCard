@@ -274,9 +274,6 @@ function App() {
     const card = cardRef.current;
     if (!card) return;
 
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const pdfWindow = isMobile ? window.open("about:blank", "_blank") : null;
-
     try {
       const dataUrl = await captureCard(card);
       const safeName =
@@ -294,22 +291,37 @@ function App() {
       pdf.addImage(dataUrl, "PNG", 0, 0, width, height);
 
       const blob = pdf.output("blob");
-      const url = URL.createObjectURL(blob);
-      if (pdfWindow) {
-        pdfWindow.location.href = url;
-        setTimeout(() => URL.revokeObjectURL(url), 60_000);
-        return;
+      const filename = `${safeName}-card.pdf`;
+
+      if (
+        typeof navigator.share === "function" &&
+        typeof File !== "undefined"
+      ) {
+        const file = new File([blob], filename, { type: "application/pdf" });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: filename });
+            return;
+          } catch (shareError) {
+            if (shareError?.name === "AbortError") return;
+            console.warn(
+              "Native PDF sharing failed; falling back to download.",
+              shareError,
+            );
+          }
+        }
       }
 
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${safeName}-card.pdf`;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) {
-      pdfWindow?.close();
+      if (error?.name === "AbortError") return;
       console.error("No se pudo generar la descarga:", error);
       const message =
         error instanceof Error
